@@ -220,7 +220,7 @@ const PurchaseNewProductModal: React.FC<Props> = ({ initialName, onClose, onCrea
               <input className="mst-inp" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="mst-fg">
-              <label>Code</label>
+              <label>Article no/code</label>
               <input className="mst-inp" value={code} onChange={(e) => setCode(e.target.value)} />
             </div>
             <div className="mst-fg">

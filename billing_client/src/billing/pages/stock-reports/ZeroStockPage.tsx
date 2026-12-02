@@ -62,7 +62,7 @@ const ZeroStockPage: React.FC = () => {
               sheets={[{
                 name: 'Zero Stock',
                 columns: [
-                  { key: 'productName', label: 'Product' }, { key: 'code', label: 'Code' },
+                  { key: 'productName', label: 'Product' }, { key: 'code', label: 'Article no/code' },
                   { key: 'size', label: 'Size' }, { key: 'color', label: 'Colour' },
                   { key: 'categoryName', label: 'Category' }, { key: 'stock', label: 'Stock', num: true },
                   { key: 'unit', label: 'Unit' }, { key: 'cost', label: 'Last Cost', num: true },
@@ -79,7 +79,7 @@ const ZeroStockPage: React.FC = () => {
           <table className="mst-table">
             <thead>
               <tr>
-                <th>#</th><th className="mst-col-name">Product</th><th className="mst-col-fit">Size</th><th className="mst-col-fit">Colour</th><th className="mst-col-fit">Code</th><th className="num">Stock</th>
+                <th>#</th><th className="mst-col-name">Product</th><th className="mst-col-fit">Size</th><th className="mst-col-fit">Colour</th><th className="mst-col-fit">Article no/code</th><th className="num">Stock</th>
                 <th className="num">Last Cost</th><th className="num">MRP</th><th className="num">Discount</th>
               </tr>
             </thead>

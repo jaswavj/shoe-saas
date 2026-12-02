@@ -48,7 +48,7 @@ const BarcodePage: React.FC = () => {
   const addToQueue = (item: Item, extra = qty[item.id] || 1) => {
     const count = Math.max(1, Number(extra) || 1);
     if (!item.code) {
-      toast.warning(`${item.name} has no product code`);
+      toast.warning(`${item.name} has no article no/code`);
       return;
     }
     setQueue((prev) => {
@@ -221,7 +221,7 @@ const BarcodePage: React.FC = () => {
             <span>Products</span>
             <div className="mst-search">
               <i className="fas fa-search" />
-              <input className="mst-inp" placeholder="Search name or code..." value={search} onChange={(e) => setSearch(e.target.value)} />
+              <input className="mst-inp" placeholder="Search name or article no/code..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
           </div>
           <div className="mst-table-wrap">
@@ -230,7 +230,7 @@ const BarcodePage: React.FC = () => {
                 <tr>
                   <th className="mst-col-idx">#</th>
                   <th>Item</th>
-                  <th className="mst-col-code">Item Code</th>
+                  <th className="mst-col-code">Article no/code</th>
                   <th className="num mst-col-num">MRP</th>
                   <th className="mst-col-num">Qty</th>
                   <th className="mst-col-act">Add</th>

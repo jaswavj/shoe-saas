@@ -117,7 +117,7 @@ const ProductMasterPage: React.FC = () => {
         </div>
       </div>
       <div className="mst-card">
-        <div className="mst-card-h">{heads.head3} price / code update</div>
+        <div className="mst-card-h">{heads.head3} price / article no/code update</div>
         <div className="mst-table-wrap">
           <table className="mst-table">
             <thead>
@@ -126,7 +126,7 @@ const ProductMasterPage: React.FC = () => {
                 <th>Name</th>
                 <th>Size</th>
                 <th>Colour</th>
-                <th>Code</th>
+                <th>Article no/code</th>
                 <th>{heads.head1}</th>
                 <th>{heads.head2}</th>
                 <th className="num">Cost</th>

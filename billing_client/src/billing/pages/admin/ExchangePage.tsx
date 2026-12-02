@@ -354,7 +354,7 @@ const ExchangePage: React.FC = () => {
                 <input
                   className="pos-inp pos-inp-lg"
                   value={prodTerm}
-                  placeholder="Type name or code"
+                  placeholder="Type name or article no/code"
                   onChange={(e) => searchProd(e.target.value)}
                 />
                 {prodHits.length > 0 && (

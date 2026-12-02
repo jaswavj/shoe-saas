@@ -172,7 +172,7 @@ const StockPage: React.FC = () => {
                 <th>Name</th>
                 <th>Size</th>
                 <th>Colour</th>
-                <th>Code</th>
+                <th>Article no/code</th>
                 <th>{heads.head1}</th>
                 <th>{heads.head2}</th>
                 <th className="num">Stock</th>

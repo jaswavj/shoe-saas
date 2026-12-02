@@ -16,7 +16,7 @@ type Cat = { id: number; name: string };
 const n = (v?: number) => Number(v || 0).toFixed(3);
 
 const STOCK_COLS = [
-  { key: 'productName', label: 'Product' }, { key: 'code', label: 'Code' },
+  { key: 'productName', label: 'Product' }, { key: 'code', label: 'Article no/code' },
   { key: 'size', label: 'Size' }, { key: 'color', label: 'Colour' },
   { key: 'categoryName', label: 'Category' }, { key: 'stock', label: 'Stock', num: true },
   { key: 'unit', label: 'Unit' }, { key: 'cost', label: 'Cost', num: true },
@@ -87,7 +87,7 @@ const CurrentStockPage: React.FC = () => {
               <i className="fas fa-search" />
               <input
                 className="mst-inp"
-                placeholder="Product name or code..."
+                placeholder="Product name or article no/code..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -107,7 +107,7 @@ const CurrentStockPage: React.FC = () => {
           <table className="mst-table">
             <thead>
               <tr>
-                <th>#</th><th className="mst-col-name">Product</th><th className="mst-col-fit">Size</th><th className="mst-col-fit">Colour</th><th className="mst-col-fit">Code</th><th className="num">Stock</th>
+                <th>#</th><th className="mst-col-name">Product</th><th className="mst-col-fit">Size</th><th className="mst-col-fit">Colour</th><th className="mst-col-fit">Article no/code</th><th className="num">Stock</th>
                 <th className="num">Cost</th><th className="num">MRP</th>
                 <th className="num">Total Cost</th><th className="num">Total MRP</th><th className="num">Discount</th>
               </tr>

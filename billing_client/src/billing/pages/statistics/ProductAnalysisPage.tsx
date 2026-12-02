@@ -93,7 +93,7 @@ const ProductAnalysisPage: React.FC = () => {
         <div className="mst-card-b mst-form">
           <div className="mst-fg crd-search-wrap">
             <label>Product <span className="req">*</span></label>
-            <input className="mst-inp" value={term} placeholder="Type name or code…" onChange={(e) => searchProd(e.target.value)} />
+            <input className="mst-inp" value={term} placeholder="Type name or article no/code…" onChange={(e) => searchProd(e.target.value)} />
             {hits.length > 0 && (
               <ul className="crd-dropdown">
                 {hits.map((name) => (

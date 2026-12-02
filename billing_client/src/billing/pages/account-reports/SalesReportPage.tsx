@@ -289,7 +289,7 @@ const SalesReportPage: React.FC = () => {
             />
             <FilterSearch
               label={heads.head3}
-              placeholder={`All ${heads.head3} — type name or code`}
+              placeholder={`All ${heads.head3} — type name or article no/code`}
               options={products}
               value={product}
               onChange={setProduct}

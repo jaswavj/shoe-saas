@@ -1502,7 +1502,7 @@ const BillingPage: React.FC = () => {
           <div className="pos-top">
             <div className="pos-row">
               <div className="pos-fg" style={{ flex: 2.8, minWidth: 160 }}>
-                <span className="pos-lbl">Code / Item Name</span>
+                <span className="pos-lbl">Article no/code / Item Name</span>
                 <input
                   ref={searchRef}
                   className="pos-inp pos-inp-lg"
@@ -1565,7 +1565,7 @@ const BillingPage: React.FC = () => {
             <table className="pos-table pos-table-lines">
               <thead>
                 <tr>
-                  <th>#</th><th>Code</th><th>Item Name</th><th>Qty</th><th>Price</th>
+                  <th>#</th><th>Article no/code</th><th>Item Name</th><th>Qty</th><th>Price</th>
                   <th>Discount</th><th>Total</th><th>Action</th>
                 </tr>
               </thead>

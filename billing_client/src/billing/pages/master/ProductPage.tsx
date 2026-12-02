@@ -358,7 +358,7 @@ const ProductPage: React.FC = () => {
               <input className="mst-inp" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             </div>
             <div className="mst-fg">
-              <label>{heads.head3} Code</label>
+              <label>Article no/code</label>
               <input className="mst-inp" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
             </div>
             <div className="mst-fg">
@@ -568,7 +568,7 @@ const ProductPage: React.FC = () => {
                   <th style={{ width: '8%' }}>#</th>
                   <th style={{ width: '10%' }}>Action</th>
                   <th>Name</th>
-                  <th style={{ width: '12%' }}>Code</th>
+                  <th style={{ width: '14%' }}>Article no/code</th>
                   <th style={{ width: '16%' }}>{heads.head1}</th>
                   <th className="num" style={{ width: '12%' }}>MRP</th>
                   <th className="num" style={{ width: '12%' }}>Stock</th>

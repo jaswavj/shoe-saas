@@ -96,7 +96,7 @@ const ProductTransactionPage: React.FC = () => {
             <input
               className="mst-inp"
               value={term}
-              placeholder="All products — type name or code"
+              placeholder="All products — type name or article no/code"
               onChange={(e) => searchProd(e.target.value)}
             />
             {hits.length > 0 && (

@@ -454,7 +454,7 @@ const PurchasePage: React.FC = () => {
             <input
               ref={searchRef}
               className="pos-inp"
-              placeholder="Code / Item Name"
+              placeholder="Article no/code / Item Name"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={onSearchKey}
