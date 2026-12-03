@@ -39,7 +39,9 @@ class ApiConfig {
                 return response;
             },
             (error) => {
-                if (error.response?.status === 401) {
+                const url = String(error.config?.url || '');
+                const isLoginCall = url.includes('/login') && !url.includes('getLoginUser');
+                if (error.response?.status === 401 && !isLoginCall) {
                     if (!isHandlingUnauthorized) {
                         isHandlingUnauthorized = true;
                         store.dispatch(authLogout());

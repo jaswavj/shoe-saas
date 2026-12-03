@@ -14,4 +14,5 @@ public class CorsProperties {
     private List<String> allowedOrigins;
     private String localNetworkPattern;
     private Boolean allowLocalhost;
+    private Boolean allowDesktop;
 }

@@ -33,7 +33,9 @@ public class CORSFilter implements Filter {
         String originHeader = request.getHeader("Origin");
         List<String> allowOrigin = corsProperties.getAllowedOrigins();
         boolean isAllowed = originHeader != null && (
-                (allowOrigin != null && allowOrigin.contains(originHeader)) || isLocalNetworkOrigin(originHeader)
+                (allowOrigin != null && allowOrigin.contains(originHeader))
+                        || isLocalNetworkOrigin(originHeader)
+                        || isDesktopOrigin(originHeader)
         );
 
         if (originHeader != null && !isAllowed) {
@@ -58,6 +60,13 @@ public class CORSFilter implements Filter {
         }
 
         chain.doFilter(req, res);
+    }
+
+    private boolean isDesktopOrigin(String origin) {
+        if (!Boolean.TRUE.equals(corsProperties.getAllowDesktop())) {
+            return false;
+        }
+        return "null".equals(origin) || origin.startsWith("file://") || origin.startsWith("app://");
     }
 
     private boolean isLocalNetworkOrigin(String origin) {

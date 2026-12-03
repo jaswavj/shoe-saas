@@ -439,7 +439,11 @@ const ProductPage: React.FC = () => {
             <div className="mst-fg span-2 mst-variant-box">
               <div className="mst-variant-head">
                 <strong>Size &amp; colour stock</strong>
-                <span className="mst-note">Each size + colour has its own stock. Used in billing, purchase, return and stock reports.</span>
+                <span className="mst-note">
+                  {form.id > 0
+                    ? 'Opening stock cannot be changed here. Use Stock Management or Purchase to adjust stock.'
+                    : 'Enter opening stock for each size + colour. After save, change stock from Stock Management or Purchase.'}
+                </span>
               </div>
               <div className="mst-chip-block">
                 <label>Sizes</label>
@@ -495,7 +499,7 @@ const ProductPage: React.FC = () => {
                       <tr>
                         <th>Size</th>
                         <th>Colour</th>
-                        <th className="num">Stock</th>
+                        <th className="num">{form.id > 0 ? 'Stock' : 'Opening stock'}</th>
                         <th></th>
                       </tr>
                     </thead>
@@ -505,15 +509,18 @@ const ProductPage: React.FC = () => {
                           <td>{row.size}</td>
                           <td>{row.color}</td>
                           <td className="num">
-                            <input
-                              className="mst-inp"
-                              type="number"
-                              min="0"
-                              step="1"
-                              value={row.stock}
-                              readOnly={row.id > 0}
-                              onChange={(e) => setVariants((prev) => prev.map((v) => (v.key === row.key ? { ...v, stock: e.target.value } : v)))}
-                            />
+                            {row.id > 0 ? (
+                              <span>{Number(row.stock || 0)}</span>
+                            ) : (
+                              <input
+                                className="mst-inp"
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={row.stock}
+                                onChange={(e) => setVariants((prev) => prev.map((v) => (v.key === row.key ? { ...v, stock: e.target.value } : v)))}
+                              />
+                            )}
                           </td>
                           <td>
                             <button
@@ -530,7 +537,7 @@ const ProductPage: React.FC = () => {
                   </table>
                   <div className="mst-note" style={{ padding: '6px 0 0' }}>
                     {variants.length} combination{variants.length === 1 ? '' : 's'} · total stock {variants.reduce((s, v) => s + (Number(v.stock) || 0), 0)}
-                    {form.id > 0 ? ' · Existing stock is changed from Stock Management / Purchase' : ''}
+                    {form.id > 0 ? ' · Opening stock is locked on edit' : ''}
                   </div>
                 </div>
               )}

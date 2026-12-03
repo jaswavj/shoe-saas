@@ -70,9 +70,9 @@ const Login = () => {
       }
     } catch (error: any) {
       if (error.code === 'ERR_NETWORK') {
-        setErrorMessage('Network error. Check that the billing server is running.')
+        setErrorMessage('Network error. Check internet and that the app is pointing at shoe.jasxbill.in.')
       } else {
-        const msg = error?.response?.data?.data?.error || 'Login failed'
+        const msg = error?.response?.data?.data?.error || error?.response?.data?.error || error?.message || 'Login failed'
         setErrorMessage(msg)
         if (String(msg).toLowerCase().includes('branch')) {
           setRequireBranchCode(true)

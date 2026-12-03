@@ -77,6 +77,8 @@ const createWindow = () => {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
+      // Packaged UI is file:// — cloud CORS only allows https://shoe.jasxbill.in
+      webSecurity: !isPackaged,
     },
   });
 
