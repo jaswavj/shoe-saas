@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import billingConfig, { appHref } from '../billingConfig';
+import billingConfig, { goAppPath } from '../billingConfig';
 import { StorageService } from './storage/storageService';
 import { store } from '../state/store';
 import { authLogout } from '../login/components/state/loginSlice';
@@ -45,7 +45,7 @@ class ApiConfig {
                     if (!isHandlingUnauthorized) {
                         isHandlingUnauthorized = true;
                         store.dispatch(authLogout());
-                        window.location.href = appHref('/login');
+                        goAppPath('/login');
                     }
                 }
                 return Promise.reject(error);

@@ -39,7 +39,11 @@ export const loginSlice = createSlice({
             return { ...state, ...payload, authorized: true }
         },
         authLogout: (state) => {
-            clearSessionLogoutArtifacts();
+            try {
+                clearSessionLogoutArtifacts();
+            } catch {
+                /* storage is optional; still reset auth state */
+            }
             return { ...state, ...initialState }
         }
     }

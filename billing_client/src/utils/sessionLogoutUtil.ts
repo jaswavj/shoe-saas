@@ -1,6 +1,10 @@
 export const clearSessionLogoutArtifacts = (): void => {
-  ['token', 'expireTime'].forEach((key) => {
-    sessionStorage.removeItem(key);
-  });
-  localStorage.removeItem('expireTime');
+  try {
+    ['token', 'expireTime'].forEach((key) => {
+      sessionStorage.removeItem(key);
+    });
+    localStorage.removeItem('expireTime');
+  } catch {
+    /* sessionStorage can throw in some Electron / private-mode cases */
+  }
 };
