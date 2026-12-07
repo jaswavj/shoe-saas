@@ -1,0 +1,21 @@
+                   Shoe crazy
+                 Kadayanallur,
+                    Tenkasi.
+------------------------------------------------
+Bill: 1                               2026-12-07
+Cust: jaswa
+Ph: 8667214152
+------------------------------------------------
+ITEM                            QTY         RATE
+------------------------------------------------
+VKS                             2         200.00
+VKS                             1         200.00
+------------------------------------------------
+Total:                                 Rs 600.00
+Item Disc:                              -Rs 4.00
+Bill Disc:                              -Rs 5.00
+Payable:                               Rs 591.00
+Paid:                                  Rs 591.00
+------------------------------------------------
+      FIVE HUNDRED NINETY ONE RUPEES ONLY
+             Thank You! Visit Again

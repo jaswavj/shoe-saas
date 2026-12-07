@@ -145,29 +145,7 @@ public class PosPrinterService {
         sb.append(itemHeader(width));
         sb.append(divider(width));
         Totals totals = appendItems(sb, bill, width);
-        sb.append(divider(width));
-        sb.append(formatTotal("Items:", String.valueOf((int) totals.qty), width));
-        if (totals.discount > 0) {
-            sb.append(formatTotal("Item Disc:", "-Rs " + DF.format(totals.discount), width));
-        }
-        if (totals.extra > 0) {
-            sb.append(formatTotal("Extra Disc:", "-Rs " + DF.format(totals.extra), width));
-        }
-        if (totals.exchPoint > 0) {
-            sb.append(formatTotal("Exchange Point:", "-Rs " + DF.format(totals.exchPoint), width));
-        }
-        sb.append(divider(width));
-        sb.append(formatTotal("TOTAL:", "Rs " + DF.format(totals.finalPaid), width));
-        sb.append(divider(width));
-        sb.append(formatTotal("Paid:", "Rs " + DF.format(n(bill.getPaid())), width));
-        if (n(bill.getBalance()) != 0) {
-            String label = bill.getBalance() > 0 ? "Balance:" : "Change:";
-            sb.append(formatTotal(label, "Rs " + DF.format(Math.abs(bill.getBalance())), width));
-        }
-        if (n(bill.getOldBalance()) > 0 || n(bill.getFinalBalance()) > 0) {
-            sb.append(formatTotal("Old Balance:", "Rs " + DF.format(n(bill.getOldBalance())), width));
-            sb.append(formatTotal("Final Balance:", "Rs " + DF.format(n(bill.getFinalBalance())), width));
-        }
+        sb.append(appendMoneyFooter(bill, totals, width));
         if (totals.gst > 0) {
             sb.append(divider(width));
             sb.append("GST Summary:\n");
@@ -259,35 +237,7 @@ public class PosPrinterService {
         write(out, BOLD_OFF);
         write(out, divider(width));
         Totals totals = writeItems(out, bill, width);
-        write(out, divider(width));
-        write(out, formatTotal("Items:", String.valueOf((int) totals.qty), width));
-        if (totals.discount > 0) {
-            write(out, formatTotal("Item Disc:", "-Rs " + DF.format(totals.discount), width));
-        }
-        if (totals.extra > 0) {
-            write(out, formatTotal("Extra Disc:", "-Rs " + DF.format(totals.extra), width));
-        }
-        if (totals.exchPoint > 0) {
-            write(out, formatTotal("Exchange Point:", "-Rs " + DF.format(totals.exchPoint), width));
-        }
-        write(out, divider(width));
-        write(out, BOLD_ON);
-        write(out, formatTotal("TOTAL:", "Rs " + DF.format(totals.finalPaid), width));
-        write(out, BOLD_OFF);
-        write(out, divider(width));
-        write(out, formatTotal("Paid:", "Rs " + DF.format(n(bill.getPaid())), width));
-        if (n(bill.getBalance()) != 0) {
-            write(out, BOLD_ON);
-            String label = bill.getBalance() > 0 ? "Balance:" : "Change:";
-            write(out, formatTotal(label, "Rs " + DF.format(Math.abs(bill.getBalance())), width));
-            write(out, BOLD_OFF);
-        }
-        if (n(bill.getOldBalance()) > 0 || n(bill.getFinalBalance()) > 0) {
-            write(out, formatTotal("Old Balance:", "Rs " + DF.format(n(bill.getOldBalance())), width));
-            write(out, BOLD_ON);
-            write(out, formatTotal("Final Balance:", "Rs " + DF.format(n(bill.getFinalBalance())), width));
-            write(out, BOLD_OFF);
-        }
+        write(out, appendMoneyFooter(bill, totals, width));
         if (totals.gst > 0) {
             write(out, divider(width));
             write(out, BOLD_ON);
@@ -329,16 +279,14 @@ public class PosPrinterService {
             double taxable = total / (1 + (gstPer / 100.0));
             double gstAmt = total - taxable;
             totals.qty += qty;
+            totals.gross += qty * price;
             totals.amount += total;
             totals.discount += disc;
             totals.gst += gstAmt;
             totals.taxable.merge(gstPer, taxable, Double::sum);
             totals.cgst.merge(gstPer, gstAmt / 2, Double::sum);
             totals.sgst.merge(gstPer, gstAmt / 2, Double::sum);
-            sb.append(itemRow(nz(item.getName()), qtyStr(item.getQty()), DF.format(price), DF.format(total), gstPer, width));
-            if (disc > 0) {
-                sb.append(padLeft("Disc: -" + DF.format(disc), width)).append('\n');
-            }
+            sb.append(itemRow(nz(item.getName()), qtyStr(item.getQty()), DF.format(price), gstPer, width));
         }
         totals.finalPaid = Math.max(0, totals.amount - totals.extra - totals.exchPoint);
         return totals;
@@ -371,22 +319,60 @@ public class PosPrinterService {
 
     private String itemHeader(int width) {
         if (width == WIDTH_58) {
-            return padRight("ITEM", 18) + padRight("Q", 4) + padLeft("RATE", 5) + padLeft("AMT", 5) + "\n";
+            return padRight("ITEM", 20) + padRight("QTY", 5) + padLeft("RATE", 7) + "\n";
         }
-        return padRight("ITEM", 28) + padRight("QTY", 6) + padLeft("RATE", 7) + padLeft("AMT", 7) + "\n";
+        return padRight("ITEM", 32) + padRight("QTY", 7) + padLeft("RATE", 9) + "\n";
     }
 
-    private String itemRow(String name, String qty, String rate, String amt, int gstPer, int width) {
-        int nameWidth = width == WIDTH_58 ? 18 : 28;
-        int qtyW = width == WIDTH_58 ? 4 : 6;
-        int numW = width == WIDTH_58 ? 5 : 7;
+    private String itemRow(String name, String qty, String rate, int gstPer, int width) {
+        int nameWidth = width == WIDTH_58 ? 20 : 32;
+        int qtyW = width == WIDTH_58 ? 5 : 7;
+        int numW = width == WIDTH_58 ? 7 : 9;
         if (gstPer > 0 && name.length() < nameWidth - 5) {
             name = name + "(" + gstPer + "%)";
         }
         if (name.length() > nameWidth) {
             name = name.substring(0, nameWidth);
         }
-        return padRight(name, nameWidth) + padRight(qty, qtyW) + padLeft(rate, numW) + padLeft(amt, numW) + "\n";
+        return padRight(name, nameWidth) + padRight(qty, qtyW) + padLeft(rate, numW) + "\n";
+    }
+
+    private String appendMoneyFooter(PrintBillData bill, Totals totals, int width) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(divider(width));
+        double total = totals.gross > 0 ? totals.gross : totals.amount + totals.discount;
+        double payable = n(bill.getPayable()) > 0 ? n(bill.getPayable()) : totals.finalPaid;
+        double paid = n(bill.getPaid());
+        double balance = n(bill.getBalance());
+        if (total > 0) {
+            sb.append(formatTotal("Total:", "Rs " + DF.format(total), width));
+        }
+        if (totals.discount > 0) {
+            sb.append(formatTotal("Item Disc:", "-Rs " + DF.format(totals.discount), width));
+        }
+        if (totals.extra > 0) {
+            sb.append(formatTotal("Bill Disc:", "-Rs " + DF.format(totals.extra), width));
+        }
+        if (totals.exchPoint > 0) {
+            sb.append(formatTotal("Exchange:", "-Rs " + DF.format(totals.exchPoint), width));
+        }
+        if (payable > 0) {
+            sb.append(formatTotal("Payable:", "Rs " + DF.format(payable), width));
+        }
+        if (paid > 0) {
+            sb.append(formatTotal("Paid:", "Rs " + DF.format(paid), width));
+        }
+        if (balance != 0) {
+            String label = balance > 0 ? "Balance:" : "Change:";
+            sb.append(formatTotal(label, "Rs " + DF.format(Math.abs(balance)), width));
+        }
+        if (n(bill.getOldBalance()) > 0) {
+            sb.append(formatTotal("Old Balance:", "Rs " + DF.format(n(bill.getOldBalance())), width));
+        }
+        if (n(bill.getFinalBalance()) > 0) {
+            sb.append(formatTotal("Final Balance:", "Rs " + DF.format(n(bill.getFinalBalance())), width));
+        }
+        return sb.toString();
     }
 
     private String formatTotal(String label, String value, int width) {
@@ -464,6 +450,7 @@ public class PosPrinterService {
 
     private static class Totals {
         double qty;
+        double gross;
         double amount;
         double discount;
         double extra;

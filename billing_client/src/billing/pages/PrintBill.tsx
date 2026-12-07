@@ -120,45 +120,37 @@ const PrintBill: React.FC = () => {
           </div>
           <div className="th-dash" />
           <div className="th-row th-bold th-small">
-            <span style={{ width: '50%' }}>ITEM</span>
-            <span style={{ width: '15%', textAlign: 'center' }}>QTY</span>
-            <span style={{ width: '17%', textAlign: 'right' }}>RATE</span>
-            <span style={{ width: '18%', textAlign: 'right' }}>AMT</span>
+            <span style={{ width: '58%' }}>ITEM</span>
+            <span style={{ width: '18%', textAlign: 'center' }}>QTY</span>
+            <span style={{ width: '24%', textAlign: 'right' }}>RATE</span>
           </div>
           <div className="th-dash" />
           {calc.items.map((item, i) => (
             <div className="th-item" key={i}>
-              <div className="th-bold th-small">{item.name}</div>
               <div className="th-row th-small">
-                <span style={{ width: '50%' }}>{item.gst > 0 ? `GST ${item.gst}%` : ''}</span>
-                <span style={{ width: '15%', textAlign: 'center' }}>{item.qty}</span>
-                <span style={{ width: '17%', textAlign: 'right' }}>{money(item.price)}</span>
-                <span style={{ width: '18%', textAlign: 'right' }}>{money(item.total)}</span>
+                <span style={{ width: '58%' }} className="th-bold">{item.name}{item.gst > 0 ? ` (${item.gst}%)` : ''}</span>
+                <span style={{ width: '18%', textAlign: 'center' }}>{item.qty}</span>
+                <span style={{ width: '24%', textAlign: 'right' }}>{money(item.price)}</span>
               </div>
-              {Number(item.discount) > 0 && <div className="th-small" style={{ textAlign: 'right' }}>Disc: -{money(item.discount)}</div>}
             </div>
           ))}
           <div className="th-solid" />
-          <div className="th-row"><span>Items:</span><span>{calc.qty}</span></div>
-          <div className="th-dash" />
-          <div className="th-row"><span>Sub Total:</span><span>₹ {money(calc.subTotal)}</span></div>
-          {calc.discount > 0 && <div className="th-row"><span>Item Discount:</span><span>- ₹ {money(calc.discount)}</span></div>}
-          {calc.extra > 0 && <div className="th-row"><span>Extra Discount:</span><span>- ₹ {money(calc.extra)}</span></div>}
-          {calc.exchPoint > 0 && <div className="th-row"><span>Exchange Point:</span><span>- ₹ {money(calc.exchPoint)}</span></div>}
-          <div className="th-row th-grand"><span>TOTAL:</span><span>₹ {money(calc.finalPaid)}</span></div>
-          <div className="th-row"><span>Paid:</span><span>₹ {money(bill.paid)}</span></div>
+          {calc.subTotal > 0 && <div className="th-row"><span>Total:</span><span>₹ {money(calc.subTotal)}</span></div>}
+          {calc.discount > 0 && <div className="th-row"><span>Item Disc:</span><span>- ₹ {money(calc.discount)}</span></div>}
+          {calc.extra > 0 && <div className="th-row"><span>Bill Disc:</span><span>- ₹ {money(calc.extra)}</span></div>}
+          {calc.exchPoint > 0 && <div className="th-row"><span>Exchange:</span><span>- ₹ {money(calc.exchPoint)}</span></div>}
+          {Number(bill.payable || calc.finalPaid) > 0 && (
+            <div className="th-row th-grand"><span>Payable:</span><span>₹ {money(bill.payable || calc.finalPaid)}</span></div>
+          )}
+          {Number(bill.paid) > 0 && <div className="th-row"><span>Paid:</span><span>₹ {money(bill.paid)}</span></div>}
           {Number(bill.balance) !== 0 && (
             <div className="th-row th-bold">
-              <span>{bill.balance > 0 ? 'Balance Due:' : 'Change:'}</span>
+              <span>{bill.balance > 0 ? 'Balance:' : 'Change:'}</span>
               <span>₹ {money(Math.abs(bill.balance))}</span>
             </div>
           )}
-          {(Number(bill.oldBalance) > 0 || Number(bill.finalBalance) > 0) && (
-            <>
-              <div className="th-row"><span>Old Balance:</span><span>₹ {money(bill.oldBalance)}</span></div>
-              <div className="th-row th-grand"><span>Final Balance:</span><span>₹ {money(bill.finalBalance)}</span></div>
-            </>
-          )}
+          {Number(bill.oldBalance) > 0 && <div className="th-row"><span>Old Balance:</span><span>₹ {money(bill.oldBalance)}</span></div>}
+          {Number(bill.finalBalance) > 0 && <div className="th-row th-grand"><span>Final Balance:</span><span>₹ {money(bill.finalBalance)}</span></div>}
           {calc.gst > 0 && (
             <>
               <div className="th-solid" />
